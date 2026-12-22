@@ -4,6 +4,6 @@ img.onload=()=>{const cols=150,rows=68,t=document.createElement('canvas');t.widt
 for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){let k=(j*cols+i)*4,r=d[k],g=d[k+1],b=d[k+2],lum=Math.min(1,Math.max(0,((r+g+b)/765-.08)*1.35));pts.push({x:i*7+10,y:j*15+330,lum,col:`rgb(${r},${g},${b})`,sx:Math.random()*1080,sy:Math.random()*1920,delay:Math.random()*.7})}
 ctx.font='bold 13px monospace';const start=performance.now();
 function frame(now){let e=(now-start)/1000;ctx.clearRect(0,0,1080,1920);let blink=e<3.2?1:Math.max(0,1-(e-3.2)/1.4);if(e>6&&e<6.7)blink=Math.max(blink,Math.sin((e-6)/.7*Math.PI));
-for(const p of pts){let a=Math.min(1,Math.max(0,(e-p.delay)/2.4));a=1-Math.pow(1-a,3);let px=p.sx+(p.x-p.sx)*a,py=p.sy+(p.y-p.sy)*a;if(blink>0)py=840+(py-840)*(1-blink*.94);let ch=ramp[Math.min(9,Math.floor((p.lum+(Math.random()-.5)*.1)*10))];if(ch!=' '){ctx.fillStyle=p.col;ctx.fillText(ch,px,py)}}
+for(const p of pts){let a=Math.min(1,Math.max(0,(e-p.delay)/2.4));a=1-Math.pow(1-a,3);let px=p.sx+(p.x-p.sx)*a,py=p.sy+(p.y-p.sy)*a;if(blink>0)py=840+(py-840)*(1-blink*.94);let ch=ramp[Math.max(0,Math.min(9,Math.floor((p.lum+(Math.random()-.5)*.1)*10)))];if(ch!=' '){ctx.fillStyle=p.col;ctx.fillText(ch,px,py)}}
 requestAnimationFrame(frame)}requestAnimationFrame(frame)};
 </script></body></html>
